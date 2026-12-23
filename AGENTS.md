@@ -215,13 +215,13 @@ agent/reviewer claim a passing release.
 
 This repository operates under Badi's governing baseline at `/home/badi/policies/UNIVERSAL-AGENT-ENGINEERING-POLICY.md`:
 - **Model Routing by Risk & Coupling:**
-  - **Operator / Orchestrator (z-ai/glm-5.3-flash via xkiro @ max):** Fast default. Owns repository inspection, reading docs, git operations, reproduction, test/lint runs, logs, mechanical transformations, and isolated low-risk edits.
-  - **Engineer (anthropic/claude-opus-5 via xkiro @ max):** Escalated for architecture, uncertain blast radius, coupled state transitions, persistence, durability, concurrency, security boundaries, and lifecycle machines.
-  - **Adversary (fresh independent anthropic/claude-opus-5 context via xkiro @ max):** Independent review for consequential plans (Cut 2) and whole-system diffs. Never shares context with the authoring Engineer.
+  - **Operator / Orchestrator (the default Anthropic model):** Ask Badi before another provider. Fast default. Owns repository inspection, reading docs, git operations, reproduction, test/lint runs, logs, mechanical transformations, and isolated low-risk edits.
+  - **Engineer (Claude Opus):** Escalated for architecture, uncertain blast radius, coupled state transitions, persistence, durability, concurrency, security boundaries, and lifecycle machines.
+  - **Adversary (fresh independent Claude Opus context):** Independent review for consequential plans (Cut 2) and whole-system diffs. Never shares context with the authoring Engineer.
 - **The Three Cuts Framework (Single-Operator Standard):**
   - **Cut 1 (Work Item & Subsystem Lane):** Handled by Bobby. WIP=1 per subsystem; map blast radius across related issues before coding.
   - **Cut 2 (Architecture Plan Gate — Fully Automated):** Opus Engineer designs the plan; mechanical plan gate and fresh-context Opus Adversary must both pass before code is written. Badi does not read intermediate plans/diffs.
-  - **Cut 3 (Mark Ready / Release):** Badi's sole sign-off. Delivered via a plain-English brief (`BADI-BRIEF.md`) with a single choice: **Ship it / Hold it / Explain more**.
+  - **Cut 3 (Mark Ready / Release):** Badi's sole sign-off, with a plain-English brief (`BADI-BRIEF.md`) and one choice: **Ship it / Hold it / Explain more**. It applies to live systems that other people use, public work in his name, money, deletion, contact with people and credential changes. On his own machines and private test hosts with no real student data, release and report with no brief when the proof passes.
 - **Execution & Durability Invariants:**
   - **Plan-Freeze Rule:** Once a plan passes Cut 2, follow it. If coding reveals an error: STOP → record evidence → reopen plan → adversarial review → resume. No improvising mid-code.
   - **Existing-Mechanisms-First:** Inventory and extend existing mechanisms before introducing new locks, queues, caches, state stores, or managers.
